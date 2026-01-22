@@ -1,0 +1,54 @@
+# ============================================================================
+# WATER QUALITY SYSTEM - MAIN REQUIREMENTS
+# ============================================================================
+# Python Version: 3.10+ (Tested on 3.13)
+# GPU: NVIDIA RTX 3060 (6GB VRAM)
+# ============================================================================
+
+# ============================================================================
+# PYTORCH - Install dengan CUDA terlebih dahulu:
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+# ============================================================================
+
+# Computer Vision
+opencv-python>=4.8.0
+opencv-python-headless>=4.8.0
+Pillow>=10.0.0
+scikit-image>=0.21.0
+
+# Data Augmentation
+albumentations>=1.3.1
+
+# ML & Scientific
+numpy>=1.24.0
+scipy>=1.11.0
+scikit-learn>=1.3.0
+pandas>=2.0.0
+
+# Pretrained Models
+segmentation-models-pytorch>=0.3.3
+timm>=0.9.0
+
+# Training Utilities
+tensorboard>=2.14.0
+tqdm>=4.66.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Configuration
+PyYAML>=6.0.1
+python-dotenv>=1.0.0
+
+# Streamlit App
+streamlit>=1.28.0
+plotly>=5.17.0
+
+# Dataset Download
+kaggle>=1.5.16
+gdown>=4.7.1
+requests>=2.31.0
+
+# Utilities
+colorlog>=6.7.0
+rich>=13.5.0
+psutil>=5.9.0

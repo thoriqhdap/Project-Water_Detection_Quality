@@ -1,0 +1,84 @@
+# ============================================================================
+# CLASSIFICATION TRAINING CONFIG
+# Optimized for RTX 3060 6GB
+# ============================================================================
+
+model:
+  name: "efficientnet_b2"
+  pretrained: true
+  num_classes: 4
+  dropout: 0.3
+  class_names:
+    - "Bersih"
+    - "Sedikit_Kotor"
+    - "Kotor"
+    - "Sangat_Tercemar"
+
+data:
+  train_dir: "data/processed/classification/splits/train"
+  val_dir: "data/processed/classification/splits/val"
+  test_dir: "data/processed/classification/splits/test"
+  image_size: 260
+  batch_size: 16
+  num_workers: 2
+  pin_memory: true
+  use_weighted_sampler: true
+
+augmentation:
+  train:
+    horizontal_flip: 0.5
+    vertical_flip: 0.3
+    rotate_limit: 20
+    color_jitter:
+      brightness: 0.3
+      contrast: 0.3
+      saturation: 0.3
+      hue: 0.1
+    coarse_dropout:
+      max_holes: 8
+      max_height: 32
+      max_width: 32
+  normalize:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+
+training:
+  epochs: 30
+  optimizer:
+    name: "adamw"
+    lr: 0.0001
+    weight_decay: 0.01
+  scheduler:
+    name: "cosine_warmup"
+    warmup_epochs: 3
+    T_max: 27
+    eta_min: 0.000001
+  loss:
+    name: "cross_entropy"
+    label_smoothing: 0.1
+  use_amp: true
+  grad_clip: 1.0
+
+early_stopping:
+  enabled: true
+  patience: 8
+  monitor: "val_f1"
+  mode: "max"
+
+checkpoint:
+  save_dir: "checkpoints/classification"
+  save_best: true
+  save_every: 5
+  monitor: "val_f1"
+
+logging:
+  log_every: 10
+  tensorboard_dir: "logs/tensorboard/classification"
+
+metrics:
+  - accuracy
+  - f1_macro
+  - precision_macro
+  - recall_macro
+
+seed: 42

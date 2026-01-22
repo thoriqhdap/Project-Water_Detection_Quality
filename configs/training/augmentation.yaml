@@ -1,0 +1,75 @@
+# ============================================================================
+# DATA AUGMENTATION CONFIG
+# ============================================================================
+
+segmentation:
+  train:
+    resize:
+      height: 512
+      width: 512
+    horizontal_flip:
+      p: 0.5
+    vertical_flip:
+      p: 0.3
+    shift_scale_rotate:
+      shift_limit: 0.1
+      scale_limit: 0.2
+      rotate_limit: 30
+      p: 0.5
+    brightness_contrast:
+      brightness_limit: 0.2
+      contrast_limit: 0.2
+      p: 0.5
+    hue_saturation:
+      hue_shift_limit: 10
+      sat_shift_limit: 20
+      p: 0.3
+    gaussian_noise:
+      var_limit: [10, 50]
+      p: 0.2
+    gaussian_blur:
+      blur_limit: 3
+      p: 0.1
+  
+  val:
+    resize:
+      height: 512
+      width: 512
+
+classification:
+  train:
+    resize:
+      height: 260
+      width: 260
+    horizontal_flip:
+      p: 0.5
+    vertical_flip:
+      p: 0.3
+    rotate:
+      limit: 20
+      p: 0.4
+    color_jitter:
+      brightness: 0.3
+      contrast: 0.3
+      saturation: 0.3
+      hue: 0.1
+      p: 0.5
+    rgb_shift:
+      r_shift_limit: 15
+      g_shift_limit: 15
+      b_shift_limit: 15
+      p: 0.3
+    coarse_dropout:
+      max_holes: 8
+      max_height: 32
+      max_width: 32
+      p: 0.3
+  
+  val:
+    resize:
+      height: 260
+      width: 260
+
+normalize:
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]

@@ -1,0 +1,46 @@
+# ============================================================================
+# STREAMLIT APP CONFIG
+# ============================================================================
+
+app:
+  title: "🌊 Water Quality Analysis System"
+  description: "AI-powered water quality assessment"
+  version: "1.0.0"
+  page_icon: "🌊"
+  layout: "wide"
+
+models:
+  segmentation:
+    checkpoint: "checkpoints/segmentation/best_model.pth"
+    encoder: "resnet34"
+    input_size: 512
+    threshold: 0.5
+  
+  classification:
+    checkpoint: "checkpoints/classification/best_model.pth"
+    model_name: "efficientnet_b2"
+    input_size: 260
+    num_classes: 4
+    class_names:
+      - "Bersih"
+      - "Sedikit Kotor"
+      - "Kotor"
+      - "Sangat Tercemar"
+    class_colors:
+      Bersih: [76, 175, 80]
+      Sedikit_Kotor: [255, 193, 7]
+      Kotor: [255, 152, 0]
+      Sangat_Tercemar: [244, 67, 54]
+
+inference:
+  device: "auto"
+  use_amp: true
+  min_water_ratio: 0.01
+
+upload:
+  max_file_size_mb: 10
+  allowed_extensions: [jpg, jpeg, png, bmp, webp]
+
+visualization:
+  mask_alpha: 0.5
+  mask_color: [0, 119, 190]

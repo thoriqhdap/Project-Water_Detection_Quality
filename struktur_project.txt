@@ -1,0 +1,442 @@
+
+Folder PATH listing for volume GAME
+Volume serial number is 5629-AE14
+F:.
+ª   .env.example
+ª   .gitignore
+ª   LICENSE
+ª   Makefile
+ª   pytest.ini
+ª   quick_preprocess.py
+ª   README.md
+ª   requirements-app.txt
+ª   requirements-training.txt
+ª   requirements.txt
+ª   run.bat
+ª   run.ps1
+ª   setup.py
+ª   struktur_project.txt
+ª   
++---app
+ª   ª   config.py
+ª   ª   main.py
+ª   ª   
+ª   +---assets
+ª   ª   ª   favicon.ico
+ª   ª   ª   styles.css
+ª   ª   ª   
+ª   ª   +---sample_images
+ª   ª           
+ª   +---components
+ª   ª   ª   header.py
+ª   ª   ª   results.py
+ª   ª   ª   sidebar.py
+ª   ª   ª   visualizations.py
+ª   ª   ª   __init__.py
+ª   ª   ª   
+ª   ª   +---__pycache__
+ª   ª           
+ª   +---utils
+ª   ª   ª   helpers.py
+ª   ª   ª   model_loader.py
+ª   ª   ª   model_loader.py.backup
+ª   ª   ª   predictor.py
+ª   ª   ª   __init__.py
+ª   ª   ª   
+ª   ª   +---__pycache__
+ª   ª           
+ª   +---__pycache__
+ª           
++---checkpoints
+ª   +---classification
+ª   ª       training_history.json
+ª   ª       
+ª   +---segmentation
+ª           training_history.json
+ª           
++---configs
+ª   ª   logging.yaml
+ª   ª   
+ª   +---app
+ª   ª       config.yaml
+ª   ª       
+ª   +---training
+ª           augmentation.yaml
+ª           classification.yaml
+ª           segmentation.yaml
+ª           
++---data
+ª   +---metadata
+ª   ª       classification_stats.json
+ª   ª       class_mapping.json
+ª   ª       class_weights.json
+ª   ª       dataset_stats.json
+ª   ª       normalization_params.json
+ª   ª       processing_stats.json
+ª   ª       segmentation_stats.json
+ª   ª       
+ª   +---processed
+ª   ª   +---classification
+ª   ª   ª   +---masked
+ª   ª   ª   ª   +---images
+ª   ª   ª   ª   ª   +---bersih
+ª   ª   ª   ª   ª   +---kotor
+ª   ª   ª   ª   ª   +---sangat_tercemar
+ª   ª   ª   ª   ª   +---sedikit_kotor
+ª   ª   ª   ª   +---masked
+ª   ª   ª   ª   +---visualizations
+ª   ª   ª   +---original
+ª   ª   ª   ª   +---bersih
+ª   ª   ª   ª   +---kotor
+ª   ª   ª   ª   +---sangat_tercemar
+ª   ª   ª   ª   +---sedikit_kotor
+ª   ª   ª   +---splits
+ª   ª   ª       +---test
+ª   ª   ª       +---train
+ª   ª   ª       ª   +---bersih
+ª   ª   ª       ª   +---kotor
+ª   ª   ª       ª   +---sangat_tercemar
+ª   ª   ª       ª   +---sedikit_kotor
+ª   ª   ª       +---val
+ª   ª   +---segmentation
+ª   ª       ª   preprocessing_stats.json
+ª   ª       ª   
+ª   ª       +---images
+ª   ª       +---masks
+ª   ª       +---splits
+ª   ª       ª       test.txt
+ª   ª       ª       train.txt
+ª   ª       ª       val.txt
+ª   ª       ª       
+ª   ª       +---test
+ª   ª       ª   +---images
+ª   ª       ª   ª       
+ª   ª       ª   +---masks
+ª   ª       ª           
+ª   ª       +---train
+ª   ª       ª   +---images
+ª   ª       ª   ª       
+ª   ª       ª   +---masks
+ª   ª       ª           
+ª   ª       +---val
+ª   ª           +---images
+ª   ª           ª       
+ª   ª           +---masks
+ª   ª                   
+ª   +---raw
+ª       +---classification
+ª       ª   +---clean_dirty
+ª       ª   +---custom
+ª       ª   +---pollution_images
+ª       ª   +---water_quality
+ª       +---segmentation
+ª           +---ade20k_water
+ª           +---semantic_drone
+ª           ª   ª   class_dict_seg.csv
+ª           ª   ª   
+ª           ª   +---dataset
+ª           ª   ª   +---semantic_drone_dataset
+ª           ª   ª       +---label_images_semantic
+ª           ª   ª       ª       
+ª           ª   ª       +---original_images
+ª           ª   ª               
+ª           ª   +---RGB_color_image_masks
+ª           ª       +---RGB_color_image_masks
+ª           ª               
+ª           +---suim
+ª           +---water_bodies
+ª           ª   +---Water Bodies Dataset
+ª           ª       +---Images
+ª           ª       ª       
+ª           ª       +---Masks
+ª           ª               
+ª           +---water_segmentation
+ª               +---water_v1
+ª               ª   +---water_v1
+ª               ª       ª   train.txt
+ª               ª       ª   val.txt
+ª               ª       ª   
+ª               ª       +---Annotations
+ª               ª       ª   +---ADE20K
+ª               ª       ª   ª       
+ª               ª       ª   +---buffalo0
+ª               ª       ª   ª       
+ª               ª       ª   +---canal0
+ª               ª       ª   ª       
+ª               ª       ª   +---creek0
+ª               ª       ª   ª       
+ª               ª       ª   +---houston
+ª               ª       ª   ª       
+ª               ª       ª   +---lab0
+ª               ª       ª   ª       
+ª               ª       ª   +---stream0
+ª               ª       ª   ª       
+ª               ª       ª   +---stream1
+ª               ª       ª   ª       
+ª               ª       ª   +---stream2
+ª               ª       ª           
+ª               ª       +---JPEGImages
+ª               ª           +---ADE20K
+ª               ª           ª       
+ª               ª           +---buffalo0
+ª               ª           ª       
+ª               ª           +---canal0
+ª               ª           ª       
+ª               ª           +---creek0
+ª               ª           ª       
+ª               ª           +---houston
+ª               ª           ª       
+ª               ª           +---lab0
+ª               ª           ª       
+ª               ª           +---stream0
+ª               ª           ª       
+ª               ª           +---stream1
+ª               ª           ª       
+ª               ª           +---stream2
+ª               ª                   
+ª               +---water_v2
+ª                   +---water_v2
+ª                       ª   train.txt
+ª                       ª   val.txt
+ª                       ª   
+ª                       +---Annotations
+ª                       ª   +---aberlour
+ª                       ª   ª       
+ª                       ª   +---ADE20K
+ª                       ª   ª       
+ª                       ª   +---auldgirth
+ª                       ª   ª       
+ª                       ª   +---bewdley
+ª                       ª   ª       
+ª                       ª   +---boston_harbor2_small_rois
+ª                       ª   ª       
+ª                       ª   +---buffalo0_small
+ª                       ª   ª       
+ª                       ª   +---canal0
+ª                       ª   ª       
+ª                       ª   +---cockermouth
+ª                       ª   ª       
+ª                       ª   +---dublin
+ª                       ª   ª       
+ª                       ª   +---evesham-lock
+ª                       ª   ª       
+ª                       ª   +---galway-city
+ª                       ª   ª       
+ª                       ª   +---gulf_crest
+ª                       ª   ª       
+ª                       ª   +---holiday_inn_clip0
+ª                       ª   ª       
+ª                       ª   +---holmrook
+ª                       ª   ª       
+ª                       ª   +---keswick_greta
+ª                       ª   ª       
+ª                       ª   +---mexico_beach_clip0
+ª                       ª   ª       
+ª                       ª   +---river_segs
+ª                       ª   ª       
+ª                       ª   +---stream0
+ª                       ª   ª       
+ª                       ª   +---stream1
+ª                       ª   ª       
+ª                       ª   +---stream2
+ª                       ª   ª   ª   12_00.json
+ª                       ª   ª   ª   
+ª                       ª   ª   +---12_00_json
+ª                       ª   ª           info.yaml
+ª                       ª   ª           label_names.txt
+ª                       ª   ª           
+ª                       ª   +---stream3_small
+ª                       ª   ª       
+ª                       ª   +---worcester
+ª                       ª           
+ª                       +---JPEGImages
+ª                           +---aberlour
+ª                           ª       
+ª                           +---ADE20K
+ª                           ª       
+ª                           +---auldgirth
+ª                           ª       
+ª                           +---bewdley
+ª                           ª       
+ª                           +---boston_harbor2_small_rois
+ª                           ª       
+ª                           +---buffalo0_small
+ª                           ª       
+ª                           +---canal0
+ª                           ª       
+ª                           +---cockermouth
+ª                           ª       
+ª                           +---dublin
+ª                           ª       
+ª                           +---evesham-lock
+ª                           ª       
+ª                           +---galway-city
+ª                           ª       
+ª                           +---gulf_crest
+ª                           ª       
+ª                           +---holiday_inn_clip0
+ª                           ª       
+ª                           +---holmrook
+ª                           ª       
+ª                           +---keswick_greta
+ª                           ª       
+ª                           +---mexico_beach_clip0
+ª                           ª       
+ª                           +---river_segs
+ª                           ª       
+ª                           +---stream0
+ª                           ª       
+ª                           +---stream1
+ª                           ª       
+ª                           +---stream2
+ª                           ª       
+ª                           +---stream3_small
+ª                           ª       
+ª                           +---worcester
+ª                                   
++---docker
+ª       .dockerignore
+ª       docker-compose.gpu.yml
+ª       docker-compose.yml
+ª       Dockerfile
+ª       Dockerfile.gpu
+ª       Dockerfile.training
+ª       entrypoint.sh
+ª       
++---logs
+ª   +---tensorboard
+ª   ª   +---classification_exp_001
+ª   ª   +---classification_exp_002
+ª   ª   +---segmentation
+ª   ª   ª   +---20260106_162420
+ª   ª   ª   ª       segmentation_training_2026-01-06.log
+ª   ª   ª   ª       
+ª   ª   ª   +---20260106_163234
+ª   ª   ª           segmentation_training_2026-01-06.log
+ª   ª   ª           training_history.json
+ª   ª   ª           
+ª   ª   +---segmentation_exp_001
+ª   ª   +---segmentation_exp_002
+ª   +---text
+ª           classification_2024-01-16.log
+ª           classification_2024-01-16_history.json
+ª           segmentation_2024-01-15.log
+ª           segmentation_2024-01-15_history.json
+ª           
++---notebooks
+ª   ª   01_data_exploration.ipynb
+ª   ª   02_segmentation_experiments.ipynb
+ª   ª   03_classification_experiments.ipynb
+ª   ª   04_pipeline_demo.ipynb
+ª   ª   05_results_analysis.ipynb
+ª   ª   
+ª   +---utils
+ª           notebook_utils.py
+ª           
++---outputs
+ª   +---predictions
+ª   ª   ª   results.json
+ª   ª   ª   
+ª   ª   +---images
+ª   +---reports
+ª   ª       classification_report.md
+ª   ª       final_evaluation.md
+ª   ª       segmentation_report.md
+ª   ª       
+ª   +---visualizations
+ª       ª   
+ª       +---classification_samples
+ª       +---segmentation_samples
++---scripts
+ª       00_setup_environment.py
+ª       01_download_data.py
+ª       02_preprocess_segmentation.py
+ª       03_preprocess_classification.py
+ª       04_train_segmentation.py
+ª       05_evaluate_segmentation.py
+ª       06_generate_masked_dataset.py
+ª       07_train_classification.py
+ª       08_evaluate_classification.py
+ª       09_run_inference.py
+ª       
++---src
+ª   ª   __init__.py
+ª   ª   
+ª   +---data
+ª   ª   ª   base_dataset.py
+ª   ª   ª   classification_dataset.py
+ª   ª   ª   segmentation_dataset.py
+ª   ª   ª   transforms.py
+ª   ª   ª   utils.py
+ª   ª   ª   __init__.py
+ª   ª   ª   
+ª   ª   +---__pycache__
+ª   ª           
+ª   +---inference
+ª   ª       base_predictor.py
+ª   ª       classification_inference.py
+ª   ª       pipeline.py
+ª   ª       segmentation_inference.py
+ª   ª       __init__.py
+ª   ª       
+ª   +---models
+ª   ª   ª   backbones.py
+ª   ª   ª   classification.py
+ª   ª   ª   classification.py.backup
+ª   ª   ª   layers.py
+ª   ª   ª   segmentation.py
+ª   ª   ª   __init__.py
+ª   ª   ª   
+ª   ª   +---__pycache__
+ª   ª           
+ª   +---training
+ª   ª   ª   base_trainer.py
+ª   ª   ª   callbacks.py
+ª   ª   ª   classification_trainer.py
+ª   ª   ª   losses.py
+ª   ª   ª   metrics.py
+ª   ª   ª   segmentation_trainer.py
+ª   ª   ª   __init__.py
+ª   ª   ª   
+ª   ª   +---__pycache__
+ª   ª           
+ª   +---utils
+ª   ª   ª   checkpoint.py
+ª   ª   ª   config.py
+ª   ª   ª   cpu_optimization.py
+ª   ª   ª   logger.py
+ª   ª   ª   visualization.py
+ª   ª   ª   __init__.py
+ª   ª   ª   
+ª   ª   +---__pycache__
+ª   ª           
+ª   +---__pycache__
+ª           
++---tests
+    ª   conftest.py
+    ª   __init__.py
+    ª   
+    +---test_data
+    ª       test_datasets.py
+    ª       test_transforms.py
+    ª       __init__.py
+    ª       
+    +---test_inference
+    ª       test_pipeline.py
+    ª       __init__.py
+    ª       
+    +---test_models
+    ª       test_classification.py
+    ª       test_segmentation.py
+    ª       __init__.py
+    ª       
+    +---test_training
+    ª       test_losses.py
+    ª       test_metrics.py
+    ª       __init__.py
+    ª       
+    +---test_utils
+            test_checkpoint.py
+            __init__.py
+            
+

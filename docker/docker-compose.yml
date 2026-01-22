@@ -1,0 +1,74 @@
+# ============================================================================
+# Water Quality System - Docker Compose (CPU Version)
+# ============================================================================
+
+version: '3.8'
+
+services:
+  # Main application service
+  water-quality-app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: water-quality-app
+    ports:
+      - "8501:8501"
+    volumes:
+      # Mount data directory
+      - ../data:/app/data
+      # Mount checkpoints
+      - ../checkpoints:/app/checkpoints
+      # Mount outputs
+      - ../outputs:/app/outputs
+      # Mount logs
+      - ../logs:/app/logs
+    environment:
+      - PYTHONPATH=/app
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+    command: app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Training service (optional, run on demand)
+  water-quality-train:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: water-quality-train
+    volumes:
+      - ../data:/app/data
+      - ../checkpoints:/app/checkpoints
+      - ../outputs:/app/outputs
+      - ../logs:/app/logs
+      - ../configs:/app/configs
+    environment:
+      - PYTHONPATH=/app
+    command: train
+    profiles:
+      - training
+
+  # Inference service (optional, for batch processing)
+  water-quality-inference:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: water-quality-inference
+    volumes:
+      - ../data:/app/data
+      - ../checkpoints:/app/checkpoints
+      - ../outputs:/app/outputs
+    environment:
+      - PYTHONPATH=/app
+    command: inference
+    profiles:
+      - inference
+
+networks:
+  default:
+    name: water-quality-network
